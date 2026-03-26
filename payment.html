@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="../design/payment.css">
+<title>Catering Payment</title>
+<style>
+    /* General Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f8;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #e67e22;
+    margin-bottom: 20px;
+}
+
+/* Container Styling */
+.input-container, .method-container {
+    max-width: 500px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* Input Fields */
+input[type="text"], 
+input[type="date"]
+,textarea {
+    width: 90%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+input[type="text"]:focus, input[type="date"]:focus, textarea:focus {
+    border-color: #e67e22;
+    box-shadow: 0 0 5px rgba(230,126,34,0.5);
+    outline: none;
+}
+
+/* Textarea */
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Labels */
+label {
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    display: inline-block;
+}
+
+/* Radio Buttons */
+.method-container input[type="radio"] {
+    margin-right: 10px;
+    accent-color: #e67e22; /* modern colored radio buttons */
+}
+
+.method-container label {
+    font-size: 16px;
+    color: #333;
+    cursor: pointer;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.method-container button{
+     width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border: none;
+    background: #8b0000;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+</style>
+</head>
+<body>
+    <section id="form">
+        <div class="input-container">
+        <h1>Customer Information</h1>
+        <input type="text" id="name" placeholder="Enter your name"><br>
+        <input type="text" id="email" placeholder="Enter your email"><br>
+        <input type="text" id="number" placeholder="Enter your number"><br>
+        <input type="date" id="date" placeholder="Enter date"><br>
+        <label for="txt">Enter you message here</label><br>
+        <textarea name="Enter text" id="txt"></textarea><br>
+        </div>  
+    </section>
+
+    <section id="method">
+        <div class="method-container">
+            <input type="radio" id="credit" name="payment" value="Credit / Debit Card">
+            <label for="credit">Credit Card</label><br>
+            <input type="radio" id="paypal" name="payment" value="PayPal">
+            <label for="paypal">PayPal</label><br>
+            <input type="radio" id="transfer" name="payment" value="Bank Transfer">
+            <label for="transfer">Bank Transfer</label><br>
+            <button onclick="pay()">Pay</button>
+        </div>
+    </section>
+     <a href="#" class="back-btn" onclick="history.back()">← Back</a>
+</body>
+<script>
+    function pay(){
+    alert("pay successfully")
+    window.location.href = "home.html"
+}
+</script>
+</html>

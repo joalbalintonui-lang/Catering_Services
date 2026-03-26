@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../design/index.css">
+    <title>Document</title>
+    <style>
+        /* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Body Styling */
+body {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-image: linear-gradient(rgba(0,0,0,0.3)),url(../static/background2.jpg);
+}
+
+/* Heading */
+h1 {
+    color: white;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 32px;
+}
+
+/* Container Box */
+.container {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 15px;
+    width: 320px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    text-align: center;
+}
+
+/* Inputs */
+.container input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+/* Input Focus Effect */
+.container input:focus {
+    border-color: #b22222;
+    box-shadow: 0 0 8px rgba(178, 34, 34, 0.4);
+}
+
+/* Button */
+.container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border: none;
+    background: #8b0000;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Button Hover */
+.container button:hover {
+    background: #b22222;
+    transform: translateY(-2px);
+}
+
+    </style>
+</head>
+<body>
+    <h1>Please login your <br> Account</h1>
+    <div class="container">
+    <input type="text" id="email" placeholder="Enter your firstname" required><br>
+    <input type="password" id="password" placeholder="Enter your lastName" required><br>
+
+    <button onclick="Submit()">Enter</button>
+    <p><a href="home.html">Click here to go home</a></p>
+    </div>
+
+   
+</body>
+ <script>
+    function Submit(){
+    //This part DOM the function of this syntax is to get the  value in the input 
+    const email = document.querySelector("#email").value;
+    const password = document.querySelector("#password").value;
+
+    //The function of this part for the login
+    if(email === "jom@gmail.com" && password === "12345"){
+        alert("login successful");
+        window.location.href = "home.html"
+    }else if(email || password){
+        alert("Pls enter the correct email or password");
+    }else{
+        alert("fill the form");
+    }
+};
+
+
+        
+
+ </script>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Food Ordering</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #ff6b6b;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 10px;
+    }
+
+    .menu-item {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .menu-info input {
+      display: block;
+      margin-bottom: 5px;
+      padding: 5px;
+      width: 150px;
+    }
+
+    .menu-action input {
+      width: 50px;
+      padding: 5px;
+    }
+
+    button {
+      background: #28a745;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #218838;
+    }
+
+    .order-summary {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🍔 Online Food Ordering</h1>
+</header>
+
+<div class="container" id="menuContainer">
+
+  <!-- Existing Menu Items -->
+  <div class="menu-item">
+    <div class="menu-info">
+      <input type="text" value="Burger" placeholder="Item Name">
+      <input type="number" value="5" placeholder="Price (₱)">
+    </div>
+    <div class="menu-action">
+      <input type="number" min="0" value="0" placeholder="Qty">
+    </div>
+  </div>
+
+  <div class="menu-item">
+    <div class="menu-info">
+      <input type="text" value="Pizza" placeholder="Item Name">
+      <input type="number" value="8" placeholder="Price (₱)">
+    </div>
+    <div class="menu-action">
+      <input type="number" min="0" value="0" placeholder="Qty">
+    </div>
+  </div>
+
+  <div class="menu-item">
+    <div class="menu-info">
+      <input type="text" value="Fries" placeholder="Item Name">
+      <input type="number" value="3" placeholder="Price (₱)">
+    </div>
+    <div class="menu-action">
+      <input type="number" min="0" value="0" placeholder="Qty">
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <button onclick="addMenuItem()">➕ Add More Food</button>
+  <button onclick="placeOrder()">Place Order</button>
+
+  <div class="order-summary" id="summary"></div>
+
+</div>
+
+<script>
+function addMenuItem() {
+  const container = document.getElementById("menuContainer");
+
+  // Create new menu-item div
+  const menuItem = document.createElement("div");
+  menuItem.className = "menu-item";
+
+  // Create inner HTML
+  menuItem.innerHTML = `
+    <div class="menu-info">
+      <input type="text" value="" placeholder="Item Name">
+      <input type="number" value="0" placeholder="Price (₱)">
+    </div>
+    <div class="menu-action">
+      <input type="number" min="0" value="0" placeholder="Qty">
+    </div>
+  `;
+
+  container.insertBefore(menuItem, container.querySelector(".order-summary").previousElementSibling);
+}
+
+function placeOrder() {
+  const menuItems = document.querySelectorAll(".menu-item");
+  let summaryText = "<h3>Order Summary</h3>";
+  let total = 0;
+
+  menuItems.forEach(item => {
+    const name = item.querySelector(".menu-info input[type=text]").value;
+    const price = parseFloat(item.querySelector(".menu-info input[type=number]").value) || 0;
+    const qty = parseInt(item.querySelector(".menu-action input").value) || 0;
+
+    if (qty > 0 && name) {
+      let itemTotal = qty * price;
+      summaryText += `${name} x ${qty} = ₱${itemTotal}<br>`;
+      total += itemTotal;
+    }
+  });
+
+  summaryText += `<strong>Total: ₱${total}</strong>`;
+  document.getElementById("summary").innerHTML = summaryText;
+}
+</script>
+
+</body>
+</html>

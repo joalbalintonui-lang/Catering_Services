@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Selection</title>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    padding: 40px 20px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+    color: #333;
+}
+
+/* Grid Layout */
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* Hide checkbox */
+.food-container input {
+    display: none;
+}
+
+/* Card Style */
+.food-card {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    transition: 0.3s ease;
+}
+
+.food-card img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* Hover Effect */
+.food-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Selected Effect */
+.food-container input:checked + .food-card {
+    border: 3px solid #28a745;
+    background: #e9fbe9;
+    transform: scale(1.05);
+}
+
+.food-name {
+    font-weight: bold;
+    color: #333;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(135deg, #28a745, #218838);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    margin-left: 700px;
+}
+
+/* Hover Effect */
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+    background: linear-gradient(135deg, #218838, #1e7e34);
+}
+
+/* Click Effect */
+button:active {
+    transform: scale(0.95);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.contact-container textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+}
+#message {
+    width: 100%;                 /* Full width */
+    min-height: 120px;           /* Taller textarea */
+    padding: 15px;               /* Inner spacing */
+    border: 2px solid #ff6b6b;  /* Colored border */
+    border-radius: 10px;         /* Rounded corners */
+    background: #fff8f8;         /* Light background */
+    font-size: 16px;             /* Slightly larger text */
+    font-family: Arial, sans-serif;
+    resize: vertical;            /* User can resize vertically only */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);  /* Subtle shadow */
+    transition: all 0.3s ease;  /* Smooth hover/focus effects */
+}
+
+/* Change border and shadow when focused */
+#message:focus {
+    outline: none;
+    border-color: #ff4c4c;
+    box-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+    background: #fff0f0;
+}
+</style>
+<link rel="stylesheet" href="../design/services.css">
+</head>
+<body>
+
+<h2>Select Your Desired Services</h2>
+
+<div class="food-container">
+
+    <!-- 1 -->
+    <label>
+        <input type="checkbox" name="service">
+        <div class="food-card">
+            <div class="food-name">Car Wash</div>
+        </div>
+    </label>
+
+    <!-- 2 -->
+    <label>
+        <input type="checkbox" name="service">
+        <div class="food-card">
+            <div class="food-name">House Cleaning</div>
+        </div>
+    </label>
+
+    <!-- 3 -->
+    <label>
+        <input type="checkbox" name="service">
+        <div class="food-card">
+            <div class="food-name">Gardening</div>
+        </div>
+    </label>
+
+    <!-- 4 -->
+    <label>
+        <input type="checkbox" name="service">
+        <div class="food-card">
+            <div class="food-name">Babysitting</div>
+        </div>
+    </label>
+
+    <!-- 5 -->
+    <label>
+        <input type="checkbox" name="service">
+        <div class="food-card">
+            <div class="food-name">Dog Walking</div>
+        </div>
+    </label>
+
+    <!-- 6 -->
+    <label>
+        <input type="checkbox" name="service">
+        <div class="food-card">
+            <div class="food-name">Tutoring</div>
+        </div>
+    </label>
+
+    <!-- 7 -->
+    <label>
+        <input type="checkbox" name="service">
+        <div class="food-card">
+            <div class="food-name">Plumbing</div>
+        </div>
+    </label>
+
+    <!-- 8 -->
+    <label>
+        <input type="checkbox" name="service">
+        <div class="food-card">
+            <div class="food-name">Electrician</div>
+        </div>
+    </label>
+
+    <!-- 9 -->
+    <label>
+        <input type="checkbox" name="service">
+        <div class="food-card">
+            <div class="food-name">Painting</div>
+        </div>
+    </label>
+
+    <!-- 10 -->
+    <label>
+        <input type="checkbox" name="service">
+        <div class="food-card">
+            <div class="food-name">Computer Repair</div>
+        </div>
+    </label>
+
+</div>
+
+<textarea placeholder="Enter the services you selected" id="message"></textarea>
+<button onclick="submitServices()">Submit</button>
+<a href="#" class="back-btn" onclick="history.back()">← Back</a>
+
+<script>
+    function submitServices(){
+        // Get all selected services
+        const selected = Array.from(document.querySelectorAll('input[name="service"]:checked'))
+                              .map(input => input.nextElementSibling.querySelector('.food-name').textContent);
+        
+        if(selected.length > 0){
+            alert("Services successfully submitted: \n" + selected.join(", "));
+            document.getElementById("message").value = selected.join(", ");
+        } else {
+            alert("Please select at least one service.");
+        }
+    }
+</script>
+
+</body>
+</html>
